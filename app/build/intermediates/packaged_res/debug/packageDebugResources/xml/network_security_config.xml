@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.satyadarshini.com</domain>
+        <domain includeSubdomains="true">backend.satyadarshini.com</domain>
+        <!-- HTTPStatus.io API -->
+        <domain includeSubdomains="true">httpstatus.io</domain>
+        <domain includeSubdomains="true">api.httpstatus.io</domain>
+        <!-- Vercel deployment URLs -->
+        <domain includeSubdomains="true">backend-gamma-henna-83.vercel.app</domain>
+        <domain includeSubdomains="true">backend-citw7rkxl-syehassans-projects.vercel.app</domain>
+        <domain includeSubdomains="true">backend-es4hfl1qp-syehassans-projects.vercel.app</domain>
+        <domain includeSubdomains="true">backend-75ojtaq50-syehassans-projects.vercel.app</domain>
+        <domain includeSubdomains="true">backend-jcthaleem-syehassans-projects.vercel.app</domain>
+        <domain includeSubdomains="true">vercel.app</domain>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

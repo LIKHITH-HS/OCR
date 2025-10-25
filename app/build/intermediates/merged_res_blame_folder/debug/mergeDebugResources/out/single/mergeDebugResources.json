@@ -1,0 +1,34 @@
+[
+    {
+        "merged": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-debug-51:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-main-53:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-debug-51:\\drawable_ic_app_icon.xml.flat",
+        "source": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-main-53:\\drawable\\ic_app_icon.xml"
+    },
+    {
+        "merged": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-debug-51:\\xml_network_security_config.xml.flat",
+        "source": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-main-53:\\xml\\network_security_config.xml"
+    },
+    {
+        "merged": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-debug-51:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-main-53:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-debug-51:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-main-53:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-debug-51:\\drawable_ic_app_icon_round.xml.flat",
+        "source": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-main-53:\\drawable\\ic_app_icon_round.xml"
+    },
+    {
+        "merged": "com.satyadarshini.app-debug-51:/xml_network_security_config.xml.flat",
+        "source": "com.satyadarshini.app-main-53:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-debug-51:\\xml_accessibility_service_config.xml.flat",
+        "source": "C:\\Users\\syha2\\.gradle\\daemon\\8.7\\com.satyadarshini.app-main-53:\\xml\\accessibility_service_config.xml"
+    }
+]

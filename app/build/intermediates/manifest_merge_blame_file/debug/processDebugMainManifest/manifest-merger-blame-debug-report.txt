@@ -1,0 +1,201 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.satyadarshini.app.debug"
+4    android:versionCode="1"
+5    android:versionName="1.0.0-debug" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="35" />
+10
+11    <!-- Network permissions -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:5:5-67
+12-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:5:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:6:5-79
+13-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:6:22-76
+14
+15    <!-- Overlay permissions -->
+16    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+16-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:9:5-78
+16-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:9:22-75
+17    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+17-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:10:5-77
+17-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:10:22-74
+18    <!-- Android 13+ notifications permission (needed for FGS notification on some devices) -->
+19    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+19-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:12:5-77
+19-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:12:22-74
+20
+21    <!-- Accessibility service permission -->
+22    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
+22-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:15:5-85
+22-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:15:22-82
+23
+24    <permission
+24-->[androidx.core:core:1.13.1] C:\Users\syha2\.gradle\caches\transforms-4\931a813c0b1c56b2e997d06cbf8e44a0\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+25        android:name="com.satyadarshini.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+25-->[androidx.core:core:1.13.1] C:\Users\syha2\.gradle\caches\transforms-4\931a813c0b1c56b2e997d06cbf8e44a0\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+26        android:protectionLevel="signature" />
+26-->[androidx.core:core:1.13.1] C:\Users\syha2\.gradle\caches\transforms-4\931a813c0b1c56b2e997d06cbf8e44a0\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+27
+28    <uses-permission android:name="com.satyadarshini.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+28-->[androidx.core:core:1.13.1] C:\Users\syha2\.gradle\caches\transforms-4\931a813c0b1c56b2e997d06cbf8e44a0\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+28-->[androidx.core:core:1.13.1] C:\Users\syha2\.gradle\caches\transforms-4\931a813c0b1c56b2e997d06cbf8e44a0\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+29
+30    <application
+30-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:17:5-57:19
+31        android:allowBackup="true"
+31-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:18:9-35
+32        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+32-->[androidx.core:core:1.13.1] C:\Users\syha2\.gradle\caches\transforms-4\931a813c0b1c56b2e997d06cbf8e44a0\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+33        android:debuggable="true"
+34        android:extractNativeLibs="false"
+35        android:icon="@drawable/ic_app_icon"
+35-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:20:9-45
+36        android:label="Satyadarshini"
+36-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:19:9-38
+37        android:networkSecurityConfig="@xml/network_security_config"
+37-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:26:9-69
+38        android:requestLegacyExternalStorage="false"
+38-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:24:9-53
+39        android:roundIcon="@drawable/ic_app_icon_round"
+39-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:21:9-56
+40        android:supportsRtl="true"
+40-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:22:9-35
+41        android:theme="@style/Theme.Satyadarshini"
+41-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:23:9-51
+42        android:usesCleartextTraffic="false" >
+42-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:25:9-45
+43        <activity
+43-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:28:9-36:20
+44            android:name="com.satyadarshini.app.MainActivity"
+44-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:29:13-41
+45            android:exported="true"
+45-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:30:13-36
+46            android:theme="@style/Theme.Satyadarshini.Splash" >
+46-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:31:13-62
+47            <intent-filter>
+47-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:32:13-35:29
+48                <action android:name="android.intent.action.MAIN" />
+48-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:33:17-69
+48-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:33:25-66
+49
+50                <category android:name="android.intent.category.LAUNCHER" />
+50-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:34:17-77
+50-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:34:27-74
+51            </intent-filter>
+52        </activity>
+53
+54        <!-- Accessibility Service -->
+55        <service
+55-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:39:9-51:19
+56            android:name="com.satyadarshini.app.services.OverlayAccessibilityService"
+56-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:40:13-65
+57            android:enabled="true"
+57-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:42:13-35
+58            android:exported="false"
+58-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:41:13-37
+59            android:label="@string/accessibility_service_label"
+59-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:43:13-64
+60            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+60-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:44:13-79
+61            <intent-filter>
+61-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:45:13-47:29
+62                <action android:name="android.accessibilityservice.AccessibilityService" />
+62-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:46:17-92
+62-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:46:25-89
+63            </intent-filter>
+64
+65            <meta-data
+65-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:48:13-50:72
+66                android:name="android.accessibilityservice"
+66-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:49:17-60
+67                android:resource="@xml/accessibility_service_config" />
+67-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:50:17-69
+68        </service>
+69        <service
+69-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:52:9-55:40
+70            android:name="com.satyadarshini.app.services.OverlayService"
+70-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:53:13-52
+71            android:enabled="true"
+71-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:54:13-35
+72            android:exported="false" />
+72-->C:\Users\syha2\Downloads\satyavarshiniappaug\Satyadarshini\app\src\main\AndroidManifest.xml:55:13-37
+73
+74        <activity
+74-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\syha2\.gradle\caches\transforms-4\4a655a9ab40658dcb25937f1f96099aa\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+75            android:name="androidx.compose.ui.tooling.PreviewActivity"
+75-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\syha2\.gradle\caches\transforms-4\4a655a9ab40658dcb25937f1f96099aa\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+76            android:exported="true" />
+76-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\syha2\.gradle\caches\transforms-4\4a655a9ab40658dcb25937f1f96099aa\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+77
+78        <provider
+78-->[androidx.emoji2:emoji2:1.3.0] C:\Users\syha2\.gradle\caches\transforms-4\1a8dd8b586000eded0416f6cc0011877\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+79            android:name="androidx.startup.InitializationProvider"
+79-->[androidx.emoji2:emoji2:1.3.0] C:\Users\syha2\.gradle\caches\transforms-4\1a8dd8b586000eded0416f6cc0011877\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+80            android:authorities="com.satyadarshini.app.debug.androidx-startup"
+80-->[androidx.emoji2:emoji2:1.3.0] C:\Users\syha2\.gradle\caches\transforms-4\1a8dd8b586000eded0416f6cc0011877\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+81            android:exported="false" >
+81-->[androidx.emoji2:emoji2:1.3.0] C:\Users\syha2\.gradle\caches\transforms-4\1a8dd8b586000eded0416f6cc0011877\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+82            <meta-data
+82-->[androidx.emoji2:emoji2:1.3.0] C:\Users\syha2\.gradle\caches\transforms-4\1a8dd8b586000eded0416f6cc0011877\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+83                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+83-->[androidx.emoji2:emoji2:1.3.0] C:\Users\syha2\.gradle\caches\transforms-4\1a8dd8b586000eded0416f6cc0011877\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+84                android:value="androidx.startup" />
+84-->[androidx.emoji2:emoji2:1.3.0] C:\Users\syha2\.gradle\caches\transforms-4\1a8dd8b586000eded0416f6cc0011877\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+85            <meta-data
+85-->[androidx.lifecycle:lifecycle-process:2.8.4] C:\Users\syha2\.gradle\caches\transforms-4\a0e3b9ee49bc08c53dd0633e78df71bc\transformed\lifecycle-process-2.8.4\AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+86-->[androidx.lifecycle:lifecycle-process:2.8.4] C:\Users\syha2\.gradle\caches\transforms-4\a0e3b9ee49bc08c53dd0633e78df71bc\transformed\lifecycle-process-2.8.4\AndroidManifest.xml:30:17-78
+87                android:value="androidx.startup" />
+87-->[androidx.lifecycle:lifecycle-process:2.8.4] C:\Users\syha2\.gradle\caches\transforms-4\a0e3b9ee49bc08c53dd0633e78df71bc\transformed\lifecycle-process-2.8.4\AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+90                android:value="androidx.startup" />
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+91        </provider>
+92
+93        <receiver
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+94            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+95            android:directBootAware="false"
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+96            android:enabled="true"
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+97            android:exported="true"
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+98            android:permission="android.permission.DUMP" >
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+99            <intent-filter>
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+100                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+101            </intent-filter>
+102            <intent-filter>
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+103                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+104            </intent-filter>
+105            <intent-filter>
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+106                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+107            </intent-filter>
+108            <intent-filter>
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+109                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\syha2\.gradle\caches\transforms-4\b27660ccabe04d5560de9b5a64cfc747\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+110            </intent-filter>
+111        </receiver>
+112    </application>
+113
+114</manifest>

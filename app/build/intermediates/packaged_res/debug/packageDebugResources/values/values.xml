@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#2B6CB0</color>
+    <color name="ic_launcher_foreground_tint">#FFFFFF</color>
+    <color name="splash_bg">#101316</color>
+    <string name="accessibility_service_description">Overlay Assistant - Enable to allow verification overlay functionality</string>
+    <string name="accessibility_service_label">Satyadarshini Overlay Assistant</string>
+    <string name="app_name">Satyadarshini</string>
+    <string name="get_started">Get Started</string>
+    <string name="next">Next</string>
+    <string name="onboarding_1_sub">A floating button like AssistiveTouch for quick access</string>
+    <string name="onboarding_1_title">Assistive Overlay</string>
+    <string name="onboarding_2_sub">Verify News, Ads, Companies, and URLs with one tap</string>
+    <string name="onboarding_2_title">Smart Verification</string>
+    <string name="onboarding_3_sub">We respect your privacy. Enable overlay and accessibility to begin.</string>
+    <string name="onboarding_3_title">Private &amp; Helpful</string>
+    <string name="skip">Skip</string>
+    <style name="Theme.Satyadarshini" parent="android:Theme.Material.Light.NoActionBar">
+        
+    </style>
+    <style name="Theme.Satyadarshini.Splash" parent="Theme.Satyadarshini">
+        <item name="android:windowSplashScreenAnimatedIcon">@android:drawable/ic_menu_gallery</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

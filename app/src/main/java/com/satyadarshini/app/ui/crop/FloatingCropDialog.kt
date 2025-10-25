@@ -1,0 +1,247 @@
+package com.satyadarshini.app.ui.crop
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.PixelFormat
+import android.os.Build
+import android.util.Base64
+import android.util.Log
+import android.view.Gravity
+import android.view.View
+import android.view.WindowManager
+import android.widget.*
+import com.satyadarshini.app.ocr.VerificationType
+import java.io.ByteArrayOutputStream
+
+/**
+ * Floating crop dialog that works as an overlay like the old app
+ */
+class FloatingCropDialog(private val context: Context) {
+    
+    companion object {
+        private const val TAG = "FloatingCropDialog"
+    }
+    
+    private var windowManager: WindowManager? = null
+    private var dialogView: View? = null
+    private var isShowing = false
+    
+    init {
+        windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    }
+    
+    fun show(
+        base64Image: String,
+        type: VerificationType,
+        onProcessClick: (String, VerificationType) -> Unit,
+        onDismiss: () -> Unit
+    ) {
+        if (isShowing) {
+            hide()
+        }
+        
+        try {
+            Log.d(TAG, "Creating floating crop dialog for type: $type")
+            
+            // Decode image
+            val bitmap = decodeBase64ToBitmap(base64Image)
+            if (bitmap == null) {
+                Toast.makeText(context, "❌ Failed to decode screenshot", Toast.LENGTH_SHORT).show()
+                return
+            }
+            
+            dialogView = createDialogView(bitmap, type, onProcessClick, onDismiss)
+            
+            val params = WindowManager.LayoutParams(
+                (context.resources.displayMetrics.widthPixels * 0.9).toInt(),
+                (context.resources.displayMetrics.heightPixels * 0.8).toInt(),
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+                } else {
+                    @Suppress("DEPRECATION")
+                    WindowManager.LayoutParams.TYPE_PHONE
+                },
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                PixelFormat.TRANSLUCENT
+            ).apply {
+                gravity = Gravity.CENTER
+            }
+            
+            Log.d(TAG, "Adding floating crop dialog to window manager")
+            windowManager?.addView(dialogView, params)
+            isShowing = true
+            
+            Log.d(TAG, "Floating crop dialog shown successfully")
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "Error showing floating crop dialog", e)
+            Toast.makeText(context, "❌ Dialog error: ${e.message}", Toast.LENGTH_SHORT).show()
+            
+            // Fallback: process without crop
+            onProcessClick(base64Image, type)
+        }
+    }
+    
+    fun hide() {
+        if (!isShowing) return
+        
+        try {
+            dialogView?.let { view ->
+                windowManager?.removeView(view)
+                dialogView = null
+                isShowing = false
+                Log.d(TAG, "Floating crop dialog hidden")
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error hiding floating crop dialog", e)
+        }
+    }
+    
+    private fun createDialogView(
+        bitmap: Bitmap,
+        type: VerificationType,
+        onProcessClick: (String, VerificationType) -> Unit,
+        onDismiss: () -> Unit
+    ): View {
+        return LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 20, 20, 20)
+            
+            // Background like old app
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF2C2C2C.toInt()) // Dark gray
+                cornerRadius = 16f
+                setStroke(2, getTypeColor(type))
+            }
+            
+            // Title
+            addView(TextView(context).apply {
+                text = "Select Text Area - ${type.name}"
+                textSize = 18f
+                setTextColor(0xFFFFFFFF.toInt())
+                gravity = Gravity.CENTER
+                setPadding(0, 0, 0, 16)
+            })
+            
+            // Crop view
+            val cropView = CropImageView(context).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    0,
+                    1f
+                )
+                setImageBitmap(bitmap)
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    setColor(0xFF1A1A1A.toInt())
+                    cornerRadius = 8f
+                }
+            }
+            addView(cropView)
+            
+            // Info text
+            addView(TextView(context).apply {
+                text = "Drag corners to select text area for OCR processing"
+                textSize = 12f
+                setTextColor(0xFFCCCCCC.toInt())
+                gravity = Gravity.CENTER
+                setPadding(0, 16, 0, 16)
+            })
+            
+            // Buttons
+            addView(createButtonsLayout(cropView, type, onProcessClick, onDismiss))
+        }
+    }
+    
+    private fun createButtonsLayout(
+        cropView: CropImageView,
+        type: VerificationType,
+        onProcessClick: (String, VerificationType) -> Unit,
+        onDismiss: () -> Unit
+    ): View {
+        return LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            weightSum = 3f
+            
+            // Process button
+            addView(Button(context).apply {
+                text = "Extract Text"
+                setBackgroundColor(getTypeColor(type))
+                setTextColor(0xFFFFFFFF.toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { marginEnd = 8 }
+                setOnClickListener {
+                    val croppedBitmap = cropView.getCroppedBitmap()
+                    if (croppedBitmap != null) {
+                        val croppedBase64 = bitmapToBase64(croppedBitmap)
+                        hide()
+                        onProcessClick(croppedBase64, type)
+                        Log.d(TAG, "Processing cropped image: ${cropView.getCropInfo()}")
+                    } else {
+                        Toast.makeText(context, "❌ Failed to crop image", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            })
+            
+            // Full Image button
+            addView(Button(context).apply {
+                text = "Full Image"
+                setBackgroundColor(0xFF2196F3.toInt())
+                setTextColor(0xFFFFFFFF.toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { 
+                    marginStart = 4
+                    marginEnd = 4
+                }
+                setOnClickListener {
+                    // Process full image without cropping
+                    val fullImageBase64 = bitmapToBase64(cropView.getCroppedBitmap() ?: return@setOnClickListener)
+                    hide()
+                    onProcessClick(fullImageBase64, type)
+                }
+            })
+            
+            // Cancel button
+            addView(Button(context).apply {
+                text = "Cancel"
+                setBackgroundColor(0xFF757575.toInt())
+                setTextColor(0xFFFFFFFF.toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { marginStart = 8 }
+                setOnClickListener {
+                    hide()
+                    onDismiss()
+                }
+            })
+        }
+    }
+    
+    private fun getTypeColor(type: VerificationType): Int {
+        return when (type) {
+            VerificationType.NEWS -> 0xFF4CAF50.toInt() // Green
+            VerificationType.URL -> 0xFF2196F3.toInt()  // Blue
+            VerificationType.ADVERTISEMENT -> 0xFFFF9800.toInt()  // Orange
+            VerificationType.COMPANY -> 0xFF9C27B0.toInt() // Purple
+        }
+    }
+    
+    private fun decodeBase64ToBitmap(base64String: String): Bitmap? {
+        return try {
+            val decodedBytes = Base64.decode(base64String, Base64.DEFAULT)
+            BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.size)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error decoding base64 to bitmap", e)
+            null
+        }
+    }
+    
+    private fun bitmapToBase64(bitmap: Bitmap): String {
+        val outputStream = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
+        val byteArray = outputStream.toByteArray()
+        return Base64.encodeToString(byteArray, Base64.DEFAULT)
+    }
+}
